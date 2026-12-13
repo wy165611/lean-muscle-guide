@@ -902,6 +902,86 @@
       margin: 0 auto;
     }
 
+    /* Weekly Recovery Audit (Minimal Disclosure) */
+    .recovery-box {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .recovery-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .recovery-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .recovery-summary::after {
+      content: "展开";
+      flex-shrink: 0;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .recovery-box[open] .recovery-summary::after {
+      content: "收起";
+    }
+
+    .recovery-body {
+      padding-top: 14px;
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .recovery-body {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .recovery-subhead {
+      margin: 0 0 8px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .recovery-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .recovery-list li {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recovery-list strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .recovery-list span {
+      color: var(--muted);
+    }
+
     @media (max-width: 520px) {
       .topbar-inner {
         padding: 10px 14px;
@@ -967,7 +1047,7 @@
     <div class="topbar-inner">
       <div class="brand-title">薄肌塑形训练手册</div>
       <div class="topbar-right">
-        <span class="progress-stat" id="progress-text">已完成 <strong>0 / 6</strong></span>
+        <span class="progress-stat" id="progress-text">已完成 <strong>0 / 5</strong></span>
         <button type="button" class="reset-link" id="reset-day-btn">重置本日</button>
       </div>
     </div>
@@ -993,6 +1073,31 @@
       </div>
       <div class="phase-list" id="phase-grid"></div>
     </section>
+
+    <details class="recovery-box">
+      <summary class="recovery-summary">查看每周科学排班与各部位恢复间隔（全肌群 ≥48 小时，周一/周二零重叠）</summary>
+      <div class="recovery-body">
+        <div>
+          <p class="recovery-subhead">每周 4 练节奏（推 → 腿核 → 休 → 拉 → 休 → 全身）</p>
+          <ul class="recovery-list">
+            <li><strong>周一 · 5 动作</strong><span>推类上肢（胸、肩前/中束、三头）</span></li>
+            <li><strong>周二 · 7 动作</strong><span>臀腿 + 防塌腰核心（与周一 0 重叠）</span></li>
+            <li><strong>周四 · 6 动作</strong><span>拉类背臂（距周一肩部 72h，距周二下背 48h）</span></li>
+            <li><strong>周六 · 6 动作</strong><span>全身线条补强 + 抱重专项（距周四背臂 48h）</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="recovery-subhead">按肌群核对恢复间隔（ACSM / NSCA ≥48h 标准）</p>
+          <ul class="recovery-list">
+            <li><strong>胸 / 三头</strong><span>周一、周六 · 间隔 120h / 48h</span></li>
+            <li><strong>肩前 / 中束</strong><span>周一、周六 · 间隔 120h / 48h</span></li>
+            <li><strong>肩后束 / 肩袖</strong><span>周四单练 · 间隔 168h</span></li>
+            <li><strong>背 / 二头 / 握力</strong><span>周四、周六 · 间隔 48h / 120h</span></li>
+            <li><strong>臀腿 / 下背 / 腹</strong><span>周二、周六 · 间隔 96h / 72h</span></li>
+          </ul>
+        </div>
+      </div>
+    </details>
 
     <nav class="day-tabs" id="day-nav" aria-label="训练日切换"></nav>
 
@@ -1064,9 +1169,9 @@
 
     const DAYS = [
       {
-        id: "day-a",
-        tabLabel: "训练日 A · 周一",
-        title: "训练日 A（周一）：推类薄肌塑造 + 上腹（胸、肩、手臂、腹）",
+        id: "mon",
+        tabLabel: "周一 · 推类上肢",
+        title: "周一（推类上肢）：推类薄肌塑造（胸、肩前/中束、手臂）",
         tips: "上斜凳调到约 30 度最容易练出平整好看的上胸；侧平举不要耸肩甩手，控制重量慢慢落回。",
         exercises: [
           {
@@ -1221,10 +1326,163 @@
                 ]
               }
             ]
+          }
+        ]
+      },
+      {
+        id: "tue",
+        tabLabel: "周二 · 臀腿核心",
+        title: "周二（臀腿与核心）：臀腿底盘 + 防塌腰核心（大腿、臀部、下背、腹）",
+        tips: "罗马尼亚硬拉全程锁直腰背、屁股往后推，腰部拱起就立刻停；死虫式后腰死死贴住地面不留缝隙。",
+        exercises: [
+          {
+            id: "c1",
+            num: 1,
+            name: "高脚杯深蹲（第 2–3 月可转杠铃深蹲）",
+            en: "Goblet Squat / Barbell Squat",
+            muscles: "大腿与臀：股四头肌、臀大肌（辅：核心）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×8–10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "machine",
+                label: "固定器械 · 倒蹬机",
+                isMachine: true,
+                displayName: "固定器械倒蹬机腿举",
+                displayEn: "Leg Press",
+                note: "靠背牢牢保护腰椎，新手可安全找到股四头肌与臀大肌蹬伸发力感；核心稳定后切回高脚杯或杠铃深蹲。",
+                images: [
+                  { src: "images/machines/m-c1-leg-press-0.jpg", caption: "① 屈膝准备（下背贴紧靠垫、双脚与肩同宽踏实）" },
+                  { src: "images/machines/m-c1-leg-press-1.jpg", caption: "② 蹬伸顶峰（脚跟发力推起、膝盖不锁死）" }
+                ]
+              },
+              {
+                key: "goblet",
+                label: "自由 · 高脚杯深蹲",
+                isMachine: false,
+                displayName: "高脚杯深蹲",
+                displayEn: "Goblet Squat",
+                images: [
+                  { src: "images/day-c/c1-goblet-squat-0.jpg", caption: "① 起始站姿（双手托住重物贴紧胸前、挺胸收腹）" },
+                  { src: "images/day-c/c1-goblet-squat-1.jpg", caption: "② 屈髋屈膝下蹲（大腿蹲至平行地面、膝盖朝脚尖）" }
+                ]
+              },
+              {
+                key: "barbell",
+                label: "自由 · 杠铃深蹲",
+                isMachine: false,
+                displayName: "杠铃深蹲（第 2–3 月进阶）",
+                displayEn: "Barbell Squat",
+                images: [
+                  { src: "images/day-c/c1-barbell-squat-0.jpg", caption: "① 扛杠站姿（杠铃置于上背斜方肌、核心收紧）" },
+                  { src: "images/day-c/c1-barbell-squat-1.jpg", caption: "② 下蹲到底（保持脊柱中立与重心落于足中）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c2",
+            num: 2,
+            name: "罗马尼亚硬拉",
+            en: "Romanian Deadlift, RDL",
+            muscles: "大腿后侧与下背：腘绳肌、臀大肌、竖脊肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "machine",
+                label: "固定器械 · 坐姿腿弯举机",
+                isMachine: true,
+                displayName: "固定器械坐姿腿弯举机",
+                displayEn: "Seated Leg Curl",
+                note: "零塌腰风险，新手先用固定腿弯举安全建立大腿后侧腘绳肌发力感；掌握髋铰链后再切回罗马尼亚硬拉。",
+                images: [
+                  { src: "images/machines/m-c2-leg-curl-0.jpg", caption: "① 起始伸直（背部贴紧靠垫、滚垫压于跟腱上方）" },
+                  { src: "images/machines/m-c2-leg-curl-1.jpg", caption: "② 下勾顶峰（大腿后侧发力向下屈膝勾起）" }
+                ]
+              },
+              {
+                key: "free",
+                label: "自由器械 · 罗马尼亚硬拉",
+                isMachine: false,
+                displayName: "罗马尼亚硬拉",
+                displayEn: "Romanian Deadlift, RDL",
+                images: [
+                  { src: "images/day-c/c2-rdl-0.jpg", caption: "① 站立锁背起始（微屈膝、肩胛下沉锁紧腰背）" },
+                  { src: "images/day-c/c2-rdl-1.jpg", caption: "② 屈髋后推下放（贴腿下放至腘绳肌明显拉伸、腰背平直）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c3",
+            num: 3,
+            name: "杠铃或哑铃臀推",
+            en: "Barbell / Dumbbell Hip Thrust",
+            muscles: "臀部与大腿：臀大肌（顶髋主力 + 臀部紧翘）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10–12", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                note: "新手用哑铃替代时，将单个较重哑铃横放于髋折处即可，发力与顶髋轨迹一致。",
+                images: [
+                  { src: "images/day-c/c3-hip-thrust-0.jpg", caption: "① 起始下放位（上背肩胛下沿靠凳、双脚踩实）" },
+                  { src: "images/day-c/c3-hip-thrust-1.jpg", caption: "② 顶髋夹臀顶峰（大小腿约 90°、躯干与大腿成直线）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c4",
+            num: 4,
+            name: "哑铃原地弓步蹲",
+            en: "Dumbbell Stationary Lunge",
+            muscles: "大腿与臀：股四头肌、臀中肌、臀大肌（单侧稳定）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×每腿 8 次", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×每腿 10 次", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×每腿 10–12 次", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "machine",
+                label: "固定器械 · 史密斯分腿蹲",
+                isMachine: true,
+                displayName: "史密斯机固定轨迹分腿蹲",
+                displayEn: "Smith Single-Leg Split Squat",
+                note: "史密斯机固定滑轨彻底消除单腿左右晃动失衡，新手可专注前腿臀腿垂直蹲起发力（每腿完成规定次数后换边）。",
+                images: [
+                  { src: "images/machines/m-c4-smith-split-squat-0.jpg", caption: "① 杠铃扛肩站稳（前后脚分立，后脚搭凳或踩地均可）" },
+                  { src: "images/machines/m-c4-smith-split-squat-1.jpg", caption: "② 垂直下蹲发力（前腿发力蹲起、躯干保持直立）" }
+                ]
+              },
+              {
+                key: "free",
+                label: "自由器械 · 哑铃原地弓步蹲",
+                isMachine: false,
+                displayName: "哑铃原地弓步蹲",
+                displayEn: "Dumbbell Stationary Lunge",
+                note: "原地弓步蹲保持前后脚固定站距垂直上下蹲起，做完一侧规定次数后再换腿。",
+                images: [
+                  { src: "images/day-c/c4-db-lunge-0.jpg", caption: "① 持铃准备姿（躯干直立、双手垂放体侧）" },
+                  { src: "images/day-c/c4-db-lunge-1.jpg", caption: "② 弓步下蹲位（前膝对准脚尖、后膝接近地面不磕地）" }
+                ]
+              }
+            ]
           },
           {
             id: "a6",
-            num: 6,
+            num: 5,
             name: "仰卧卷腹 / 或悬垂屈膝举腿",
             en: "Crunch / Hanging Knee Raise",
             muscles: "腹部：腹直肌（上、下腹块状线条）",
@@ -1252,13 +1510,56 @@
                 ]
               }
             ]
+          },
+          {
+            id: "c5",
+            num: 6,
+            name: "死虫式",
+            en: "Dead Bug",
+            muscles: "腹部：腹横肌、腹直肌（核心抗伸展防塌腰）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×每侧 8 次", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×每侧 10 次", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×每侧 10–12 次", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                images: [
+                  { src: "images/day-c/c5-dead-bug-0.jpg", caption: "① 仰卧起始（屈髋屈膝 90°、后腰死死贴紧地面）" },
+                  { src: "images/day-c/c5-dead-bug-1.jpg", caption: "② 对侧手脚伸展（呼气缓慢伸直、全程防塌腰）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c6",
+            num: 7,
+            name: "平板支撑（第 3 月可背放 5–10kg 杠铃片）",
+            en: "Plank",
+            muscles: "腹部：腹横肌、腹直肌、腹外斜肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×40 秒", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×55 秒", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×60 秒", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                note: "侧视检查头、肩、臀、踝成一条直线，避免塌腰或撅屁股；第 3 月可在背部平稳放置 5–10kg 杠铃片进阶。",
+                images: [
+                  { src: "images/day-c/c6-plank-0.jpg", caption: "① 俯卧准备（大臂垂直地面、前臂与脚尖撑地）" },
+                  { src: "images/day-c/c6-plank-1.jpg", caption: "② 静力支撑（收腹夹臀、脊柱保持中立一条直线）" }
+                ]
+              }
+            ]
           }
         ]
       },
       {
-        id: "day-b",
-        tabLabel: "训练日 B · 周二",
-        title: "训练日 B（周二）：倒三角背部 + 静态臂力与握力（背、肩后束、手臂）",
+        id: "thu",
+        tabLabel: "周四 · 拉类背臂",
+        title: "周四（拉类上肢）：倒三角背部 + 静态臂力与握力（背、肩后束、手臂）",
         tips: "练背时想象用手肘往裤兜方向拉，而非靠手臂硬拽；半程停顿弯举在手肘弯曲 90 度时刻意停住 2 秒再放下。",
         exercises: [
           {
@@ -1408,205 +1709,9 @@
         ]
       },
       {
-        id: "day-c",
-        tabLabel: "训练日 C · 周四",
-        title: "训练日 C（周四）：臀腿底盘 + 防塌腰核心（大腿、臀部、下背、腹）",
-        tips: "罗马尼亚硬拉全程锁直腰背、屁股往后推，腰部拱起就立刻停；死虫式后腰死死贴住地面不留缝隙。",
-        exercises: [
-          {
-            id: "c1",
-            num: 1,
-            name: "高脚杯深蹲（第 2–3 月可转杠铃深蹲）",
-            en: "Goblet Squat / Barbell Squat",
-            muscles: "大腿与臀：股四头肌、臀大肌（辅：核心）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
-              { month: 2, label: "第 2 月", text: "4×8–10", sets: 4 },
-              { month: 3, label: "第 3 月", text: "4×8", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "machine",
-                label: "固定器械 · 倒蹬机",
-                isMachine: true,
-                displayName: "固定器械倒蹬机腿举",
-                displayEn: "Leg Press",
-                note: "靠背牢牢保护腰椎，新手可安全找到股四头肌与臀大肌蹬伸发力感；核心稳定后切回高脚杯或杠铃深蹲。",
-                images: [
-                  { src: "images/machines/m-c1-leg-press-0.jpg", caption: "① 屈膝准备（下背贴紧靠垫、双脚与肩同宽踏实）" },
-                  { src: "images/machines/m-c1-leg-press-1.jpg", caption: "② 蹬伸顶峰（脚跟发力推起、膝盖不锁死）" }
-                ]
-              },
-              {
-                key: "goblet",
-                label: "自由 · 高脚杯深蹲",
-                isMachine: false,
-                displayName: "高脚杯深蹲",
-                displayEn: "Goblet Squat",
-                images: [
-                  { src: "images/day-c/c1-goblet-squat-0.jpg", caption: "① 起始站姿（双手托住重物贴紧胸前、挺胸收腹）" },
-                  { src: "images/day-c/c1-goblet-squat-1.jpg", caption: "② 屈髋屈膝下蹲（大腿蹲至平行地面、膝盖朝脚尖）" }
-                ]
-              },
-              {
-                key: "barbell",
-                label: "自由 · 杠铃深蹲",
-                isMachine: false,
-                displayName: "杠铃深蹲（第 2–3 月进阶）",
-                displayEn: "Barbell Squat",
-                images: [
-                  { src: "images/day-c/c1-barbell-squat-0.jpg", caption: "① 扛杠站姿（杠铃置于上背斜方肌、核心收紧）" },
-                  { src: "images/day-c/c1-barbell-squat-1.jpg", caption: "② 下蹲到底（保持脊柱中立与重心落于足中）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "c2",
-            num: 2,
-            name: "罗马尼亚硬拉",
-            en: "Romanian Deadlift, RDL",
-            muscles: "大腿后侧与下背：腘绳肌、臀大肌、竖脊肌",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×10", sets: 3 },
-              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
-              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "machine",
-                label: "固定器械 · 坐姿腿弯举机",
-                isMachine: true,
-                displayName: "固定器械坐姿腿弯举机",
-                displayEn: "Seated Leg Curl",
-                note: "零塌腰风险，新手先用固定腿弯举安全建立大腿后侧腘绳肌发力感；掌握髋铰链后再切回罗马尼亚硬拉。",
-                images: [
-                  { src: "images/machines/m-c2-leg-curl-0.jpg", caption: "① 起始伸直（背部贴紧靠垫、滚垫压于跟腱上方）" },
-                  { src: "images/machines/m-c2-leg-curl-1.jpg", caption: "② 下勾顶峰（大腿后侧发力向下屈膝勾起）" }
-                ]
-              },
-              {
-                key: "free",
-                label: "自由器械 · 罗马尼亚硬拉",
-                isMachine: false,
-                displayName: "罗马尼亚硬拉",
-                displayEn: "Romanian Deadlift, RDL",
-                images: [
-                  { src: "images/day-c/c2-rdl-0.jpg", caption: "① 站立锁背起始（微屈膝、肩胛下沉锁紧腰背）" },
-                  { src: "images/day-c/c2-rdl-1.jpg", caption: "② 屈髋后推下放（贴腿下放至腘绳肌明显拉伸、腰背平直）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "c3",
-            num: 3,
-            name: "杠铃或哑铃臀推",
-            en: "Barbell / Dumbbell Hip Thrust",
-            muscles: "臀部与大腿：臀大肌（顶髋主力 + 臀部紧翘）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
-              { month: 2, label: "第 2 月", text: "4×10–12", sets: 4 },
-              { month: 3, label: "第 3 月", text: "4×10", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "main",
-                note: "新手用哑铃替代时，将单个较重哑铃横放于髋折处即可，发力与顶髋轨迹一致。",
-                images: [
-                  { src: "images/day-c/c3-hip-thrust-0.jpg", caption: "① 起始下放位（上背肩胛下沿靠凳、双脚踩实）" },
-                  { src: "images/day-c/c3-hip-thrust-1.jpg", caption: "② 顶髋夹臀顶峰（大小腿约 90°、躯干与大腿成直线）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "c4",
-            num: 4,
-            name: "哑铃原地弓步蹲",
-            en: "Dumbbell Stationary Lunge",
-            muscles: "大腿与臀：股四头肌、臀中肌、臀大肌（单侧稳定）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×每腿 8 次", sets: 3 },
-              { month: 2, label: "第 2 月", text: "3×每腿 10 次", sets: 3 },
-              { month: 3, label: "第 3 月", text: "3×每腿 10–12 次", sets: 3 }
-            ],
-            variants: [
-              {
-                key: "machine",
-                label: "固定器械 · 史密斯分腿蹲",
-                isMachine: true,
-                displayName: "史密斯机固定轨迹分腿蹲",
-                displayEn: "Smith Single-Leg Split Squat",
-                note: "史密斯机固定滑轨彻底消除单腿左右晃动失衡，新手可专注前腿臀腿垂直蹲起发力（每腿完成规定次数后换边）。",
-                images: [
-                  { src: "images/machines/m-c4-smith-split-squat-0.jpg", caption: "① 杠铃扛肩站稳（前后脚分立，后脚搭凳或踩地均可）" },
-                  { src: "images/machines/m-c4-smith-split-squat-1.jpg", caption: "② 垂直下蹲发力（前腿发力蹲起、躯干保持直立）" }
-                ]
-              },
-              {
-                key: "free",
-                label: "自由器械 · 哑铃原地弓步蹲",
-                isMachine: false,
-                displayName: "哑铃原地弓步蹲",
-                displayEn: "Dumbbell Stationary Lunge",
-                note: "原地弓步蹲保持前后脚固定站距垂直上下蹲起，做完一侧规定次数后再换腿。",
-                images: [
-                  { src: "images/day-c/c4-db-lunge-0.jpg", caption: "① 持铃准备姿（躯干直立、双手垂放体侧）" },
-                  { src: "images/day-c/c4-db-lunge-1.jpg", caption: "② 弓步下蹲位（前膝对准脚尖、后膝接近地面不磕地）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "c5",
-            num: 5,
-            name: "死虫式",
-            en: "Dead Bug",
-            muscles: "腹部：腹横肌、腹直肌（核心抗伸展防塌腰）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×每侧 8 次", sets: 3 },
-              { month: 2, label: "第 2 月", text: "3×每侧 10 次", sets: 3 },
-              { month: 3, label: "第 3 月", text: "4×每侧 10–12 次", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "main",
-                images: [
-                  { src: "images/day-c/c5-dead-bug-0.jpg", caption: "① 仰卧起始（屈髋屈膝 90°、后腰死死贴紧地面）" },
-                  { src: "images/day-c/c5-dead-bug-1.jpg", caption: "② 对侧手脚伸展（呼气缓慢伸直、全程防塌腰）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "c6",
-            num: 6,
-            name: "平板支撑（第 3 月可背放 5–10kg 杠铃片）",
-            en: "Plank",
-            muscles: "腹部：腹横肌、腹直肌、腹外斜肌",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×40 秒", sets: 3 },
-              { month: 2, label: "第 2 月", text: "3×55 秒", sets: 3 },
-              { month: 3, label: "第 3 月", text: "3×60 秒", sets: 3 }
-            ],
-            variants: [
-              {
-                key: "main",
-                note: "侧视检查头、肩、臀、踝成一条直线，避免塌腰或撅屁股；第 3 月可在背部平稳放置 5–10kg 杠铃片进阶。",
-                images: [
-                  { src: "images/day-c/c6-plank-0.jpg", caption: "① 俯卧准备（大臂垂直地面、前臂与脚尖撑地）" },
-                  { src: "images/day-c/c6-plank-1.jpg", caption: "② 静力支撑（收腹夹臀、脊柱保持中立一条直线）" }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "day-d",
-        tabLabel: "训练日 D · 周六",
-        title: "训练日 D（周六）：全身线条补强 + 抱重专项（全 6 部位串联）",
+        id: "sat",
+        tabLabel: "周六 · 全身抱重",
+        title: "周六（全身抱重专项）：全身线条补强 + 抱重专项（全 6 部位串联）",
         tips: "泽奇抱重静站先拿最轻的空杠（或 15–20kg 沙袋/哑铃横抱）卡在肘窝里，站稳、收腹、均匀呼吸，切忌憋气顶腰。",
         exercises: [
           {
@@ -1703,7 +1808,7 @@
             variants: [
               {
                 key: "main",
-                note: "与训练日 A 同动作复用配图，训练日 D 采用轻重量、高次数、严格控制节奏不耸肩。",
+                note: "与周一「哑铃侧平举」同动作复用配图，周六采用轻重量、高次数、严格控制节奏不耸肩。",
                 images: [
                   { src: "images/day-a/a4-side-lateral-raise-0.jpg", caption: "① 起始姿势（沉肩挺胸、手肘微屈）" },
                   { src: "images/day-a/a4-side-lateral-raise-1.jpg", caption: "② 平举顶峰（抬至大臂与地面平行）" }
@@ -1765,7 +1870,8 @@
       { label: "3. 热身与防伤", text: "练前 5–10 分钟活动髋、肩、手腕并做 1 组最轻热身；动作一旦圆背、甩腰、耸肩就及时降重。" }
     ];
 
-    const STORAGE_KEY = "lean_muscle_guide_v2";
+    const STORAGE_KEY = "lean_muscle_guide_v3";
+    const VALID_DAYS = ["mon", "tue", "thu", "sat"];
     const state = loadState();
 
     function loadState() {
@@ -1775,14 +1881,14 @@
           const parsed = JSON.parse(raw);
           return {
             month: [1, 2, 3].includes(parsed.month) ? parsed.month : 1,
-            activeDay: parsed.activeDay || "day-a",
+            activeDay: VALID_DAYS.includes(parsed.activeDay) ? parsed.activeDay : "mon",
             variants: parsed.variants || {},
             sets: parsed.sets || {},
             done: parsed.done || {}
           };
         }
       } catch (e) {}
-      return { month: 1, activeDay: "day-a", variants: {}, sets: {}, done: {} };
+      return { month: 1, activeDay: "mon", variants: {}, sets: {}, done: {} };
     }
 
     function saveState() {
