@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>3 个月薄肌塑形 + 55kg 前置抱重训练手册</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      /* Raw color tokens */
+      --bg-light: #f6f7f9;
+      --surface-light: #ffffff;
+      --surface-alt-light: #eef1f6;
+      --ink-light: #141923;
+      --muted-light: #525e72;
+      --border-light: #dce1ea;
+      --brand-light: #4338ca;
+      --brand-soft-light: #e8e9ff;
+      --brand-ink-light: #ffffff;
+      --amber-light: #b45309;
+      --amber-soft-light: #fef3c7;
+      --success-light: #047857;
+      --success-soft-light: #d1fae5;
+
+      --bg-dark: #0f131a;
+      --surface-dark: #181e28;
+      --surface-alt-dark: #212836;
+      --ink-dark: #eef2f7;
+      --muted-dark: #9ba7bc;
+      --border-dark: #2c3547;
+      --brand-dark: #818cf8;
+      --brand-soft-dark: #25294a;
+      --brand-ink-dark: #0f131a;
+      --amber-dark: #fbbf24;
+      --amber-soft-dark: #332710;
+      --success-dark: #34d399;
+      --success-soft-dark: #103227;
+
+      /* Semantic defaults (light) + dark media fallback */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --border: var(--border-light);
+      --brand: var(--brand-light);
+      --brand-soft: var(--brand-soft-light);
+      --brand-ink: var(--brand-ink-light);
+      --amber: var(--amber-light);
+      --amber-soft: var(--amber-soft-light);
+      --success: var(--success-light);
+      --success-soft: var(--success-soft-light);
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+
+      --text-title: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+      --text-h2: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
+      --text-body: clamp(0.92rem, 0.88rem + 0.2vw, 1rem);
+      --text-sm: clamp(0.8rem, 0.78rem + 0.12vw, 0.875rem);
+
+      accent-color: var(--brand);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --border: var(--border-dark);
+        --brand: var(--brand-dark);
+        --brand-soft: var(--brand-soft-dark);
+        --brand-ink: var(--brand-ink-dark);
+        --amber: var(--amber-dark);
+        --amber-soft: var(--amber-soft-dark);
+        --success: var(--success-dark);
+        --success-soft: var(--success-soft-dark);
+        --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+        --brand-ink: light-dark(var(--brand-ink-light), var(--brand-ink-dark));
+        --amber: light-dark(var(--amber-light), var(--amber-dark));
+        --amber-soft: light-dark(var(--amber-soft-light), var(--amber-soft-dark));
+        --success: light-dark(var(--success-light), var(--success-dark));
+        --success-soft: light-dark(var(--success-soft-light), var(--success-soft-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.6;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    /* Sticky Top Progress Bar */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .sticky-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1 1 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand), var(--success));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero & Overview */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: var(--text-title);
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: var(--text-h2);
+      line-height: 1.35;
+    }
+
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .meta-list li {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: var(--text-sm);
+    }
+
+    .meta-list strong {
+      color: var(--brand);
+    }
+
+    /* Phase Selector & Progressive Rhythm */
+    .phase-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .phase-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .phase-tab[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .phase-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .phase-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--surface);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .phase-item.is-active {
+      border-color: var(--brand);
+      background: color-mix(in srgb, var(--brand-soft) 45%, var(--surface));
+    }
+
+    .phase-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .phase-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .phase-item p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Day Navigation Pills */
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      scrollbar-width: thin;
+    }
+
+    .day-pill {
+      flex: 0 0 auto;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-pill[aria-selected="true"] {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .day-pill.is-pending {
+      opacity: 0.72;
+    }
+
+    /* Exercise Cards with Container Query */
+    .day-header {
+      margin-bottom: 12px;
+    }
+
+    .day-subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .exercise-card {
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .exercise-card.is-done {
+      border-color: var(--success);
+    }
+
+    .exercise-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .exercise-title-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .exercise-num {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .exercise-name {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .exercise-en {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .muscle-pill {
+      display: inline-block;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      font-size: var(--text-sm);
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Brand-consistent checkbox + fallback */
+    .done-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      flex: 0 0 auto;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+    }
+
+    .done-toggle input[type="checkbox"] {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin: 0;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    @supports not (accent-color: auto) {
+      .done-toggle input[type="checkbox"] {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .done-toggle {
+        position: relative;
+        padding-left: 2rem;
+      }
+
+      .done-toggle span::before {
+        content: "";
+        position: absolute;
+        left: 0.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.1rem;
+        height: 1.1rem;
+        border: 2px solid var(--border);
+        background: var(--surface);
+        border-radius: 4px;
+        box-sizing: border-box;
+      }
+
+      .done-toggle input[type="checkbox"]:focus-visible + span::before {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+      }
+
+      .done-toggle input[type="checkbox"]:checked + span::before {
+        background: var(--success);
+        border-color: var(--success);
+      }
+
+      .done-toggle input[type="checkbox"]:checked + span::after {
+        content: "✓";
+        position: absolute;
+        left: 0.72rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #ffffff;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+    }
+
+    /* 3-Month Prescription Grid */
+    .rx-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .rx-cell {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      text-align: center;
+      font-size: var(--text-sm);
+    }
+
+    .rx-cell.is-current {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .rx-month {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .rx-cell.is-current .rx-month {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .rx-val {
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* Variant Switcher */
+    .variant-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .variant-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .variant-btn[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    /* Dual-State Media Grid */
+    .media-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @container (min-width: 440px) {
+      .media-pair {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .media-figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-alt);
+      cursor: zoom-in;
+    }
+
+    .media-frame {
+      width: 100%;
+      aspect-ratio: 850 / 567;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-caption {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .variant-note {
+      margin: 0 0 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .variant-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      background: rgba(0, 0, 0, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Set Check-in Chips */
+    .set-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .set-row-label {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .set-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 62px;
+    }
+
+    .set-chip[aria-pressed="true"] {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Tip Box */
+    .tip-card {
+      border-left: 4px solid var(--amber);
+      background: color-mix(in srgb, var(--amber-soft) 40%, var(--surface));
+    }
+
+    .tip-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--amber);
+    }
+
+    .tip-card p {
+      margin: 0;
+      font-size: var(--text-sm);
+    }
+
+    /* Pending Placeholder */
+    .pending-box {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+    }
+
+    .pending-box h3 {
+      margin: 0 0 6px;
+    }
+
+    .pending-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    /* Floating Rest Timer */
+    .timer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      transition: background 0.2s ease;
+    }
+
+    .timer-bar.is-finished {
+      background: var(--success-soft);
+    }
+
+    .timer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .timer-clock {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.35rem;
+      font-weight: 800;
+      min-width: 58px;
+    }
+
+    .timer-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .timer-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .t-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .t-btn.is-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    /* Lightbox Dialog */
+    dialog.lightbox {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      max-width: min(92vw, 760px);
+      max-height: 92dvh;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(10, 14, 22, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 4px 8px;
+    }
+
+    .lightbox-title {
+      font-weight: 700;
+      font-size: var(--text-sm);
+    }
+
+    .lightbox img {
+      display: block;
+      max-width: 100%;
+      max-height: 76dvh;
+      width: auto;
+      height: auto;
+      border-radius: var(--radius-sm);
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="sticky-inner">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span id="progress-text">今日已完成 0 / 6 个动作</span>
+          <span id="progress-month-label">第 1 个月</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+      <button type="button" class="btn-ghost" id="reset-day-btn">重置本日打卡</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- 基本信息与整体目标 -->
+    <section class="card" aria-labelledby="plan-title">
+      <span class="hero-badge">完整版（4 大训练日 + 薄肌配套原则）</span>
+      <h1 id="plan-title">3 个月（12 周）薄肌塑形 + 55kg 前置抱重基础训练计划</h1>
+      <ul class="meta-list" id="meta-list"></ul>
+    </section>
+
+    <!-- 3 个月渐进节奏 -->
+    <section class="card" aria-labelledby="rhythm-title">
+      <h2 id="rhythm-title">3 个月渐进节奏</h2>
+      <div class="phase-tabs" role="group" aria-label="切换当前训练月份">
+        <button type="button" class="phase-tab" data-month="1" aria-pressed="true">第 1 个月（1–4 周）</button>
+        <button type="button" class="phase-tab" data-month="2" aria-pressed="false">第 2 个月（5–8 周）</button>
+        <button type="button" class="phase-tab" data-month="3" aria-pressed="false">第 3 个月（9–12 周）</button>
+      </div>
+      <div class="phase-grid" id="phase-grid"></div>
+    </section>
+
+    <!-- 训练日切换栏 -->
+    <nav class="day-nav" id="day-nav" aria-label="训练日导航"></nav>
+
+    <!-- 当前训练日视图 -->
+    <section id="day-content" aria-live="polite"></section>
+
+    <!-- 薄肌配套原则 -->
+    <section class="card" id="principles-section" aria-labelledby="principles-title" style="margin-top: 14px;">
+      <h2 id="principles-title">薄肌配套原则</h2>
+      <ol class="meta-list" id="principles-list"></ol>
+    </section>
+  </main>
+
+  <!-- 底部吸顶组间休息计时器 -->
+  <aside class="timer-bar" id="timer-bar" aria-label="组间休息倒计时">
+    <div class="timer-inner">
+      <div class="timer-display">
+        <span class="timer-clock" id="timer-clock">01:30</span>
+        <span class="timer-status" id="timer-status">休息计时 · 选时长即开始</span>
+      </div>
+      <div class="timer-controls">
+        <button type="button" class="t-btn" data-sec="45">45s</button>
+        <button type="button" class="t-btn" data-sec="60">60s</button>
+        <button type="button" class="t-btn" data-sec="90">90s</button>
+        <button type="button" class="t-btn" data-sec="120">120s</button>
+        <button type="button" class="t-btn is-primary" id="timer-toggle">开始</button>
+        <button type="button" class="t-btn" id="timer-reset">复位</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 大图灯箱 -->
+  <dialog class="lightbox" id="lightbox">
+    <div class="lightbox-head">
+      <span class="lightbox-title" id="lightbox-title"></span>
+      <button type="button" class="btn-ghost" id="lightbox-close">关闭</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
+  <script>
+    const PLAN_META = [
+      { label: "对象", text: "体重约 60kg 的健身新手" },
+      { label: "周期", text: "3 个月（12 周），每周 4 练（周一 / 周二 / 周四 / 周六），每次 50–60 分钟" },
+      { label: "目标", text: "练出“薄肌”线条（肩宽腰细、胸背挺拔、体态端正），同时覆盖胸、背、腹、大腿（含臀）、肩、臂全部 6 个部位，为未来安全稳定抱起约 55kg 的人打好底盘。" }
+    ];
+
+    const PHASES = [
+      {
+        month: 1,
+        title: "第 1 个月（第 1–4 周）",
+        focus: "磨熟动作轨迹、唤醒目标肌群、保护腰椎",
+        weight: "每组最后一次做完还能再标准做 2–3 次",
+        rest: "复合动作 90 秒，孤立/核心 45–60 秒。"
+      },
+      {
+        month: 2,
+        title: "第 2 个月（第 5–8 周）",
+        focus: "增加训练容量、雕刻线条与核心刚性",
+        weight: "小幅加重（1–2.5kg）或放慢下放速度，每组留 1–2 次余力",
+        rest: "复合动作 90 秒，孤立/核心 45–60 秒。"
+      },
+      {
+        month: 3,
+        title: "第 3 个月（第 9–12 周）",
+        focus: "拉高核心与臀腿基础力量、提升抱重专项耐力",
+        weight: "复合动作稳步加重、动作干脆不借力，静态动作加负重或延长时间",
+        rest: "复合动作 90–120 秒，孤立/核心 45–60 秒。"
+      }
+    ];
+
+    const DAYS = [
+      {
+        id: "day-a",
+        tabLabel: "训练日 A（周一）",
+        status: "ready",
+        title: "训练日 A（周一）：推类薄肌塑造 + 上腹（胸、肩、手臂、腹）",
+        tips: "上斜凳调到约 30 度最容易练出平整好看的上胸；侧平举不要耸肩甩手，控制重量慢慢落回。",
+        exercises: [
+          {
+            id: "a1",
+            num: 1,
+            name: "上斜哑铃卧推",
+            en: "Incline Dumbbell Press",
+            muscles: "胸部：胸大肌上束（辅：三角肌前束、肱三头肌）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-a/a1-incline-db-press-0.jpg", caption: "① 起始姿势（约 30° 上斜凳下放位）" },
+                  { src: "images/day-a/a1-incline-db-press-1.jpg", caption: "② 发力/顶峰（垂直推起至上胸收紧）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a2",
+            num: 2,
+            name: "绳索或器械夹胸",
+            en: "Cable / Machine Chest Fly",
+            muscles: "胸部：胸大肌中缝与整体轮廓",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×15", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×12–15", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "cable",
+                label: "绳索夹胸（主）",
+                images: [
+                  { src: "images/day-a/a2-cable-crossover-0.jpg", caption: "① 起始展开（微屈肘打开胸腔）" },
+                  { src: "images/day-a/a2-cable-crossover-1.jpg", caption: "② 夹紧顶峰（双手向胸前合拢）" }
+                ]
+              },
+              {
+                key: "machine",
+                label: "器械夹胸（蝴蝶机）",
+                images: [
+                  { src: "images/day-a/a2-butterfly-0.jpg", caption: "① 起始展开（背部贴紧靠垫）" },
+                  { src: "images/day-a/a2-butterfly-1.jpg", caption: "② 夹紧顶峰（大臂带动向内夹胸）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a3",
+            num: 3,
+            name: "坐姿哑铃推举",
+            en: "Seated Dumbbell Shoulder Press",
+            muscles: "肩部：三角肌前束、中束（辅：斜方肌上束）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×10", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-a/a3-seated-db-press-0.jpg", caption: "① 起始姿势（坐姿靠背、哑铃与耳齐平）" },
+                  { src: "images/day-a/a3-seated-db-press-1.jpg", caption: "② 推起顶峰（头顶上方伸直但不锁死）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a4",
+            num: 4,
+            name: "哑铃侧平举",
+            en: "Dumbbell Lateral Raise",
+            muscles: "肩部：三角肌中束（视觉拉宽肩膀核心）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×15", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×15–20", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-a/a4-side-lateral-raise-0.jpg", caption: "① 起始姿势（沉肩挺胸、手肘微屈）" },
+                  { src: "images/day-a/a4-side-lateral-raise-1.jpg", caption: "② 平举顶峰（抬至大臂与地面平行）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a5",
+            num: 5,
+            name: "绳索三头肌下压",
+            en: "Cable Triceps Pushdown",
+            muscles: "手臂：肱三头肌（收紧大臂后侧线条）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×12", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×10–12", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-a/a5-triceps-pushdown-0.jpg", caption: "① 起始姿势（大臂夹紧体侧、屈肘约 90°）" },
+                  { src: "images/day-a/a5-triceps-pushdown-1.jpg", caption: "② 下压顶峰（小臂伸直下压至三头收紧）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a6",
+            num: 6,
+            name: "仰卧卷腹 / 或悬垂屈膝举腿",
+            en: "Crunch / Hanging Knee Raise",
+            muscles: "腹部：腹直肌（上、下腹块状线条）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×15–18", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×15–20", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "crunch",
+                label: "仰卧卷腹（主）",
+                images: [
+                  { src: "images/day-a/a6-crunches-0.jpg", caption: "① 起始躺姿（屈膝踩实、下背贴地）" },
+                  { src: "images/day-a/a6-crunches-1.jpg", caption: "② 卷起顶峰（上背离地挤压上腹）" }
+                ]
+              },
+              {
+                key: "hanging",
+                label: "悬垂举腿（备选/进阶参考）",
+                note: "注：参考图为直腿进阶版（Hanging Leg Raise）示范；执行「悬垂屈膝举腿」时保持屈膝向上抬至骨盆微后倾即可。精确英文搜图词：<code>hanging knee raise proper form</code>（来源库：free-exercise-db）。",
+                images: [
+                  { src: "images/day-a/a6-hanging-leg-raise-0.jpg", caption: "① 悬垂起始（双臂伸直抓杠、核心收稳）" },
+                  { src: "images/day-a/a6-hanging-leg-raise-1.jpg", caption: "② 上抬顶峰（直腿进阶示范；屈膝版屈膝上抬）" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "day-b",
+        tabLabel: "训练日 B（周二）",
+        status: "ready",
+        title: "训练日 B（周二）：倒三角背部 + 静态臂力与握力（背、肩后束、手臂）",
+        tips: "练背时想象用手肘往裤兜方向拉，而非靠手臂硬拽；半程停顿弯举在手肘弯曲 90 度时刻意停住 2 秒再放下。",
+        exercises: [
+          {
+            id: "b1",
+            num: 1,
+            name: "高位下拉",
+            en: "Lat Pulldown",
+            muscles: "背部：背阔肌（辅：大圆肌、肱二头肌）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10–12", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-b/b1-lat-pulldown-0.jpg", caption: "① 起始伸展（宽握抓杠、双臂向上充分伸展）" },
+                  { src: "images/day-b/b1-lat-pulldown-1.jpg", caption: "② 下拉顶峰（沉肩手肘下压、拉至上胸前）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "b2",
+            num: 2,
+            name: "坐姿绳索划船",
+            en: "Seated Cable Row",
+            muscles: "背部：斜方肌中下束、菱形肌、背阔肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-b/b2-seated-cable-row-0.jpg", caption: "① 起始前伸（保持腰背挺直、双手前送）" },
+                  { src: "images/day-b/b2-seated-cable-row-1.jpg", caption: "② 后拉顶峰（手肘贴体侧向后拉并夹紧肩胛）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "b3",
+            num: 3,
+            name: "绳索面拉",
+            en: "Face Pull",
+            muscles: "肩部：三角肌后束、肩袖肌群（改善圆肩含胸）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×15", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×15", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-b/b3-face-pull-0.jpg", caption: "① 起始伸展（站稳拉直绳索、双臂前伸）" },
+                  { src: "images/day-b/b3-face-pull-1.jpg", caption: "② 拉向面部外旋（手肘抬高与肩同高并向外旋转）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "b4",
+            num: 4,
+            name: "哑铃弯举（半程停顿 2 秒）",
+            en: "Dumbbell Bicep Curl, 2s Hold at 90°",
+            muscles: "手臂：肱二头肌（静态托举耐力 + 手臂线条）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×12", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×10–12", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                note: "注：图示为完整弯举起止点，实操时在<strong>手肘弯曲至 90°（小臂平行地面）的半程位置刻意停顿 2 秒</strong>再缓慢下放。",
+                images: [
+                  { src: "images/day-b/b4-db-bicep-curl-0.jpg", caption: "① 起始下垂（大臂夹紧体侧、掌心朝前）" },
+                  { src: "images/day-b/b4-db-bicep-curl-1.jpg", caption: "② 弯举收紧（上下全程在肘屈 90° 处停顿 2 秒）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "b5",
+            num: 5,
+            name: "哑铃锤式弯举",
+            en: "Dumbbell Hammer Curl",
+            muscles: "手臂：肱肌、肱桡肌（小臂立体感与支撑）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×12", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×12", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-b/b5-hammer-curl-0.jpg", caption: "① 对握起始（掌心相对贴近体侧）" },
+                  { src: "images/day-b/b5-hammer-curl-1.jpg", caption: "② 对握弯举顶峰（保持对握上抬、大臂不前摆）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "b6",
+            num: 6,
+            name: "单杠静力悬垂",
+            en: "Dead Hang",
+            muscles: "手臂：前臂屈肌（抓握耐久度）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×20–30 秒", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×35–45 秒", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×50–60 秒", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "双视角对照",
+                note: "注：全握抓牢单杠（拇指扣紧杠下）、核心微收防晃动、脊柱保持垂直中立；如需更多视频/动图对照可搜索英文关键词 <code>dead hang exercise proper form side view</code>（MuscleWiki）。",
+                images: [
+                  { src: "images/day-b/b6-dead-hang-real.jpg", caption: "① 正握悬垂实拍参考（双手略宽于肩全握直臂悬垂）" },
+                  { src: "images/day-b/b6-dead-hang-side.jpg", caption: "② 45° 侧视脊柱中立与握持教学图（不耸肩、脊柱垂直）" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "day-c",
+        tabLabel: "训练日 C（周四）",
+        status: "ready",
+        title: "训练日 C（周四）：臀腿底盘 + 防塌腰核心（大腿、臀部、下背、腹）",
+        tips: "罗马尼亚硬拉全程锁直腰背、屁股往后推，腰部拱起就立刻停；死虫式后腰死死贴住地面不留缝隙。",
+        exercises: [
+          {
+            id: "c1",
+            num: 1,
+            name: "高脚杯深蹲（第 2–3 月可转杠铃深蹲）",
+            en: "Goblet Squat / Barbell Squat",
+            muscles: "大腿与臀：股四头肌、臀大肌（辅：核心）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×8–10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "goblet",
+                label: "高脚杯深蹲（主）",
+                images: [
+                  { src: "images/day-c/c1-goblet-squat-0.jpg", caption: "① 起始站姿（双手托住重物贴紧胸前、挺胸收腹）" },
+                  { src: "images/day-c/c1-goblet-squat-1.jpg", caption: "② 屈髋屈膝下蹲（大腿至少蹲至平行地面、膝盖朝脚尖）" }
+                ]
+              },
+              {
+                key: "barbell",
+                label: "杠铃深蹲（第 2–3 月进阶）",
+                images: [
+                  { src: "images/day-c/c1-barbell-squat-0.jpg", caption: "① 扛杠站姿（杠铃置于上背斜方肌、核心收紧）" },
+                  { src: "images/day-c/c1-barbell-squat-1.jpg", caption: "② 下蹲到底（保持脊柱中立与重心落于足中）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c2",
+            num: 2,
+            name: "罗马尼亚硬拉",
+            en: "Romanian Deadlift, RDL",
+            muscles: "大腿后侧与下背：腘绳肌、臀大肌、竖脊肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-c/c2-rdl-0.jpg", caption: "① 站立锁背起始（微屈膝、肩胛下沉锁紧腰背）" },
+                  { src: "images/day-c/c2-rdl-1.jpg", caption: "② 屈髋后推下放（贴腿下放至腘绳肌明显拉伸、腰背平直）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c3",
+            num: 3,
+            name: "杠铃或哑铃臀推",
+            en: "Barbell / Dumbbell Hip Thrust",
+            muscles: "臀部与大腿：臀大肌（顶髋主力 + 臀部紧翘）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10–12", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                note: "注：新手用哑铃替代时，将单个较重哑铃横放于髋折处即可，发力与顶髋轨迹一致。",
+                images: [
+                  { src: "images/day-c/c3-hip-thrust-0.jpg", caption: "① 起始下放位（上背肩胛下沿靠凳、双脚踩实）" },
+                  { src: "images/day-c/c3-hip-thrust-1.jpg", caption: "② 顶髋夹臀顶峰（大小腿约 90°、躯干与大腿成直线）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c4",
+            num: 4,
+            name: "哑铃原地弓步蹲",
+            en: "Dumbbell Stationary Lunge",
+            muscles: "大腿与臀：股四头肌、臀中肌、臀大肌（单侧稳定）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×每腿 8 次", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×每腿 10 次", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×每腿 10–12 次", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                note: "注：原地弓步蹲保持前后脚固定站距垂直上下蹲起，做完一侧规定次数后再换腿。",
+                images: [
+                  { src: "images/day-c/c4-db-lunge-0.jpg", caption: "① 持铃准备姿（躯干直立、双手垂放体侧）" },
+                  { src: "images/day-c/c4-db-lunge-1.jpg", caption: "② 弓步下蹲位（前膝对准脚尖、后膝接近地面不磕地）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c5",
+            num: 5,
+            name: "死虫式",
+            en: "Dead Bug",
+            muscles: "腹部：腹横肌、腹直肌（核心抗伸展防塌腰）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×每侧 8 次", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×每侧 10 次", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×每侧 10–12 次", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-c/c5-dead-bug-0.jpg", caption: "① 仰卧起始（屈髋屈膝 90°、后腰死死贴紧地面）" },
+                  { src: "images/day-c/c5-dead-bug-1.jpg", caption: "② 对侧手脚伸展（呼气缓慢伸直、全程防塌腰）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "c6",
+            num: 6,
+            name: "平板支撑（第 3 月可背放 5–10kg 杠铃片）",
+            en: "Plank",
+            muscles: "腹部：腹横肌、腹直肌、腹外斜肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×40 秒", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×55 秒", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×60 秒", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "侧视标准姿势",
+                note: "注：侧视检查头、肩、臀、踝成一条直线，避免塌腰或撅屁股；第 3 月可在背部平稳放置 5–10kg 杠铃片进阶。",
+                images: [
+                  { src: "images/day-c/c6-plank-0.jpg", caption: "① 俯卧准备（大臂垂直地面、前臂与脚尖撑地）" },
+                  { src: "images/day-c/c6-plank-1.jpg", caption: "② 静力支撑（收腹夹臀、脊柱保持中立一条直线）" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "day-d",
+        tabLabel: "训练日 D（周六）",
+        status: "ready",
+        title: "训练日 D（周六）：全身线条补强 + 抱重专项（全 6 部位串联）",
+        tips: "泽奇抱重静站先拿最轻的空杠（或 15–20kg 沙袋/哑铃横抱）卡在肘窝里，站稳、收腹、均匀呼吸，切忌憋气顶腰。",
+        exercises: [
+          {
+            id: "d1",
+            num: 1,
+            name: "泽奇抱重静站",
+            en: "Zercher Hold",
+            muscles: "腹/背/臂/肩：核心、竖脊肌、肱二头肌、三角肌前束",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×20 秒（空杠约 20kg）", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×30 秒（逐步加至 25–30kg）", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×30–40 秒（逐步加至 35–40kg）", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "双视角对照",
+                note: "注：① 实拍参考取自泽奇深蹲（Zercher Squats）肘窝抱杠起始站位，执行静站时仅稳定站立不下蹲；② 为 45° 侧视肘窝承重与脊柱中立教学图。精准英文搜图词：<code>Zercher hold proper form</code>。",
+                images: [
+                  { src: "images/day-d/d1-zercher-hold-real.jpg", caption: "① 肘窝抱杠站姿实拍参考（静站不下蹲）" },
+                  { src: "images/day-d/d1-zercher-hold-side.jpg", caption: "② 45° 侧视肘窝承重与脊柱中立教学图" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "d2",
+            num: 2,
+            name: "俯卧撑（第 3 月可负重或双脚垫高）",
+            en: "Push-up",
+            muscles: "胸部：胸大肌中下部（辅：核心、肱三头肌）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×12–15", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×15", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-d/d2-pushups-0.jpg", caption: "① 撑起起始（身体成直线、核心收紧不塌腰）" },
+                  { src: "images/day-d/d2-pushups-1.jpg", caption: "② 屈肘下放（胸口接近地面、肘部微向后 45°）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "d3",
+            num: 3,
+            name: "哑铃俯身划船",
+            en: "Dumbbell Bent-Over Row",
+            muscles: "背部：背阔肌、斜方肌中下束、竖脊肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×10", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                images: [
+                  { src: "images/day-d/d3-bent-over-db-row-0.jpg", caption: "① 俯身锁背下垂（屈髋约 45°、腰背平直）" },
+                  { src: "images/day-d/d3-bent-over-db-row-1.jpg", caption: "② 贴身提拉夹背（手肘向髋部方向拉起）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "d4",
+            num: 4,
+            name: "哑铃侧平举（轻重量）",
+            en: "Light Dumbbell Lateral Raise",
+            muscles: "肩部：三角肌中束（强化薄肌肩宽比例）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×18", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×20", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范（复用图）",
+                note: "注：与训练日 A 同动作复用配图，训练日 D 采用轻重量、高次数、严格控制节奏不耸肩。",
+                images: [
+                  { src: "images/day-a/a4-side-lateral-raise-0.jpg", caption: "① 起始姿势（沉肩挺胸、手肘微屈）" },
+                  { src: "images/day-a/a4-side-lateral-raise-1.jpg", caption: "② 平举顶峰（抬至大臂与地面平行）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "d5",
+            num: 5,
+            name: "农夫行走",
+            en: "Farmer's Walk",
+            muscles: "手臂/背/腹：前臂握力、斜方肌上束、腹斜肌",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×25 米", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×30 米（加重）", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×30–35 米（继续加重）", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                note: "注：双手提重垂于体侧（健身房可用一对较重哑铃或壶铃），沉肩挺胸、核心收紧防躯干左右晃动、小步稳步前行。",
+                images: [
+                  { src: "images/day-d/d5-farmers-walk-0.jpg", caption: "① 提重挺胸站稳（肩胛下沉、躯干直立）" },
+                  { src: "images/day-d/d5-farmers-walk-1.jpg", caption: "② 稳定前行（保持核心刚性与步幅稳定）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "d6",
+            num: 6,
+            name: "侧平板支撑",
+            en: "Side Plank",
+            muscles: "腹部：腹外斜肌、腹内斜肌（腰线与抗侧倾）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×每侧 25 秒", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×每侧 35 秒", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×每侧 45 秒", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                label: "标准双态示范",
+                note: "注：单侧前臂撑地、手肘在肩正下方，顶髋使头肩髋踝成一条斜直线，左右两侧各计一组。",
+                images: [
+                  { src: "images/day-d/d6-side-plank-0.jpg", caption: "① 侧卧肘撑准备（手肘置于肩正下方）" },
+                  { src: "images/day-d/d6-side-plank-1.jpg", caption: "② 顶髋成直线支撑（收紧侧腹抗下坠）" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const PRINCIPLES = [
+      { label: "1. 饮食", text: "每日蛋白质约 95–120g，总热量维持或微盈余（多吃约 150–250 大卡），吃得干净、不盲目长胖。" },
+      { label: "2. 有氧（可选）", text: "每周在休息日或力量练后加 1–2 次 20–30 分钟低强度坡度快走或慢跑，或日常保持 8,000–10,000 步；不强制跑，有助提升心肺续航与保持线条。" },
+      { label: "3. 热身与防伤", text: "练前 5–10 分钟活动髋、肩、手腕并做 1 组最轻热身；动作一旦圆背、甩腰、耸肩就及时降重。" }
+    ];
+
+    const STORAGE_KEY = "lean_muscle_guide_v1";
+    const state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            month: [1, 2, 3].includes(parsed.month) ? parsed.month : 1,
+            activeDay: parsed.activeDay || "day-a",
+            variants: parsed.variants || {},
+            sets: parsed.sets || {},
+            done: parsed.done || {}
+          };
+        }
+      } catch (e) {}
+      return { month: 1, activeDay: "day-a", variants: {}, sets: {}, done: {} };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function renderMeta() {
+      const ul = document.getElementById("meta-list");
+      ul.innerHTML = PLAN_META.map(m => `<li><strong>${m.label}：</strong>${m.text}</li>`).join("");
+    }
+
+    function renderPrinciples() {
+      const ol = document.getElementById("principles-list");
+      ol.innerHTML = PRINCIPLES.map(p => `<li><strong>${p.label}：</strong>${p.text}</li>`).join("");
+    }
+
+    function renderPhases() {
+      document.querySelectorAll(".phase-tab").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(Number(btn.dataset.month) === state.month));
+      });
+      const grid = document.getElementById("phase-grid");
+      grid.innerHTML = PHASES.map(p => `
+        <div class="phase-item ${p.month === state.month ? "is-active" : ""}">
+          <div class="phase-item-head">
+            <span>${p.title}：${p.focus}</span>
+            ${p.month === state.month ? '<span class="phase-tag">当前执行</span>' : ""}
+          </div>
+          <p><strong>重量标准：</strong>${p.weight} ｜ <strong>休息：</strong>${p.rest}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderDayNav() {
+      const nav = document.getElementById("day-nav");
+      nav.innerHTML = DAYS.map(d => {
+        const selected = d.id === state.activeDay;
+        const badge = d.status === "pending" ? `（${d.pendingBatch}）` : "";
+        return `<button type="button" class="day-pill ${d.status === "pending" ? "is-pending" : ""}" data-day="${d.id}" aria-selected="${selected}">${d.tabLabel}${badge}</button>`;
+      }).join("");
+    }
+
+    function renderDayContent() {
+      const container = document.getElementById("day-content");
+      const day = DAYS.find(d => d.id === state.activeDay) || DAYS[0];
+
+      if (day.status === "pending") {
+        container.innerHTML = `
+          <div class="pending-box">
+            <h3>${day.title}</h3>
+            <p>${day.desc}</p>
+          </div>
+        `;
+        updateProgress();
+        return;
+      }
+
+      const cardsHtml = day.exercises.map(ex => {
+        const activeVariantKey = state.variants[ex.id] || ex.variants[0].key;
+        const activeVariant = ex.variants.find(v => v.key === activeVariantKey) || ex.variants[0];
+        const currentRx = ex.rx.find(r => r.month === state.month) || ex.rx[0];
+        const checkedSets = state.sets[ex.id] || [];
+        const isDone = Boolean(state.done[ex.id]);
+
+        const rxHtml = ex.rx.map(r => `
+          <div class="rx-cell ${r.month === state.month ? "is-current" : ""}">
+            <span class="rx-month">${r.label}</span>
+            <span class="rx-val">${r.text}</span>
+          </div>
+        `).join("");
+
+        const variantBarHtml = ex.variants.length > 1 ? `
+          <div class="variant-bar" role="group" aria-label="切换动作版本">
+            ${ex.variants.map(v => `
+              <button type="button" class="variant-btn" data-ex="${ex.id}" data-variant="${v.key}" aria-pressed="${v.key === activeVariant.key}">${v.label}</button>
+            `).join("")}
+          </div>
+        ` : "";
+
+        const noteHtml = activeVariant.note ? `<p class="variant-note">${activeVariant.note}</p>` : "";
+
+        const imagesHtml = activeVariant.images.map(img => `
+          <figure class="media-figure" data-src="${img.src}" data-title="${ex.name} · ${img.caption}">
+            <div class="media-frame">
+              <img src="${img.src}" alt="${ex.name} - ${img.caption}" loading="lazy" width="850" height="567">
+            </div>
+            <figcaption class="media-caption">
+              <span>${img.caption}</span>
+              <span>放大</span>
+            </figcaption>
+          </figure>
+        `).join("");
+
+        const setChipsHtml = Array.from({ length: currentRx.sets }, (_, idx) => {
+          const pressed = checkedSets.includes(idx);
+          return `<button type="button" class="set-chip" data-ex="${ex.id}" data-set="${idx}" aria-pressed="${pressed}">第 ${idx + 1} 组</button>`;
+        }).join("");
+
+        return `
+          <article class="exercise-card ${isDone ? "is-done" : ""}" data-ex-card="${ex.id}">
+            <div class="exercise-top">
+              <div class="exercise-title-wrap">
+                <span class="exercise-num">${ex.num}</span>
+                <div>
+                  <h3 class="exercise-name">${ex.name}<span class="exercise-en">${ex.en}</span></h3>
+                </div>
+              </div>
+              <label class="done-toggle" for="done-${ex.id}">
+                <input type="checkbox" id="done-${ex.id}" data-done-ex="${ex.id}" ${isDone ? "checked" : ""}>
+                <span>完成动作</span>
+              </label>
+            </div>
+            <div class="muscle-pill">${ex.muscles}</div>
+            <div class="rx-grid">${rxHtml}</div>
+            ${variantBarHtml}
+            ${noteHtml}
+            <div class="media-pair">${imagesHtml}</div>
+            <div class="set-row">
+              <span class="set-row-label">第 ${state.month} 月组数打卡：</span>
+              ${setChipsHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="day-header">
+          <h2>${day.title}</h2>
+          <p class="day-subtitle">点击任意动作图片可放大查看细节；勾选组数芯片会自动同步完成状态。</p>
+        </div>
+        <div class="exercise-list">${cardsHtml}</div>
+        <div class="card tip-card" style="margin-top: 14px;">
+          <h3>要点</h3>
+          <p>${day.tips}</p>
+        </div>
+      `;
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const readyDay = DAYS.find(d => d.id === state.activeDay && d.status === "ready") || DAYS[0];
+      const total = readyDay.exercises.length;
+      const doneCount = readyDay.exercises.filter(ex => state.done[ex.id]).length;
+      const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+      document.getElementById("progress-text").textContent = `今日已完成 ${doneCount} / ${total} 个动作`;
+      document.getElementById("progress-month-label").textContent = `第 ${state.month} 个月`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    // Event bindings
+    document.querySelector(".phase-tabs").addEventListener("click", e => {
+      const btn = e.target.closest(".phase-tab");
+      if (!btn) return;
+      state.month = Number(btn.dataset.month);
+      saveState();
+      renderPhases();
+      renderDayContent();
+    });
+
+    document.getElementById("day-nav").addEventListener("click", e => {
+      const btn = e.target.closest(".day-pill");
+      if (!btn) return;
+      state.activeDay = btn.dataset.day;
+      saveState();
+      renderDayNav();
+      renderDayContent();
+    });
+
+    document.getElementById("day-content").addEventListener("click", e => {
+      const varBtn = e.target.closest(".variant-btn");
+      if (varBtn) {
+        state.variants[varBtn.dataset.ex] = varBtn.dataset.variant;
+        saveState();
+        renderDayContent();
+        return;
+      }
+
+      const setBtn = e.target.closest(".set-chip");
+      if (setBtn) {
+        const exId = setBtn.dataset.ex;
+        const setIdx = Number(setBtn.dataset.set);
+        const list = new Set(state.sets[exId] || []);
+        if (list.has(setIdx)) {
+          list.delete(setIdx);
+        } else {
+          list.add(setIdx);
+        }
+        state.sets[exId] = Array.from(list);
+
+        const day = DAYS.find(d => d.id === state.activeDay);
+        const ex = day.exercises.find(item => item.id === exId);
+        const targetSets = (ex.rx.find(r => r.month === state.month) || ex.rx[0]).sets;
+        state.done[exId] = list.size >= targetSets;
+
+        saveState();
+        renderDayContent();
+        return;
+      }
+
+      const fig = e.target.closest(".media-figure");
+      if (fig) {
+        openLightbox(fig.dataset.src, fig.dataset.title);
+      }
+    });
+
+    document.getElementById("day-content").addEventListener("change", e => {
+      const cb = e.target.closest("input[data-done-ex]");
+      if (!cb) return;
+      state.done[cb.dataset.doneEx] = cb.checked;
+      saveState();
+      const card = cb.closest(".exercise-card");
+      if (card) card.classList.toggle("is-done", cb.checked);
+      updateProgress();
+    });
+
+    document.getElementById("reset-day-btn").addEventListener("click", () => {
+      const day = DAYS.find(d => d.id === state.activeDay);
+      if (!day || day.status !== "ready") return;
+      day.exercises.forEach(ex => {
+        delete state.sets[ex.id];
+        delete state.done[ex.id];
+      });
+      saveState();
+      renderDayContent();
+    });
+
+    // Lightbox dialog
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxTitle = document.getElementById("lightbox-title");
+
+    function openLightbox(src, title) {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = title;
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      }
+    }
+
+    document.getElementById("lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    // Rest Timer
+    let timerPreset = 90;
+    let timerRemaining = 90;
+    let timerId = null;
+
+    const timerBar = document.getElementById("timer-bar");
+    const timerClock = document.getElementById("timer-clock");
+    const timerStatus = document.getElementById("timer-status");
+    const timerToggle = document.getElementById("timer-toggle");
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI(msg) {
+      timerClock.textContent = formatTime(timerRemaining);
+      if (msg) timerStatus.textContent = msg;
+      timerToggle.textContent = timerId ? "暂停" : "开始";
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      timerBar.classList.remove("is-finished");
+      if (timerRemaining <= 0) timerRemaining = timerPreset;
+      timerId = setInterval(() => {
+        timerRemaining -= 1;
+        if (timerRemaining <= 0) {
+          timerRemaining = 0;
+          stopTimer();
+          timerBar.classList.add("is-finished");
+          updateTimerUI("休息结束，准备下一组！");
+          if (navigator.vibrate) {
+            try { navigator.vibrate([180, 80, 180]); } catch (e) {}
+          }
+          return;
+        }
+        updateTimerUI("组间休息倒计时中…");
+      }, 1000);
+      updateTimerUI("组间休息倒计时中…");
+    }
+
+    document.querySelector(".timer-controls").addEventListener("click", e => {
+      const presetBtn = e.target.closest("button[data-sec]");
+      if (presetBtn) {
+        timerPreset = Number(presetBtn.dataset.sec);
+        timerRemaining = timerPreset;
+        startTimer();
+      }
+    });
+
+    timerToggle.addEventListener("click", () => {
+      if (timerId) {
+        stopTimer();
+        updateTimerUI("已暂停");
+      } else {
+        startTimer();
+      }
+    });
+
+    document.getElementById("timer-reset").addEventListener("click", () => {
+      stopTimer();
+      timerBar.classList.remove("is-finished");
+      timerRemaining = timerPreset;
+      updateTimerUI("已复位 · 选时长即开始");
+    });
+
+    // Init
+    renderMeta();
+    renderPhases();
+    renderDayNav();
+    renderDayContent();
+    renderPrinciples();
+    updateTimerUI();
+  </script>
+</body>
+</html>
