@@ -1177,25 +1177,25 @@ return {key,changed}
     </section>
 
     <details class="recovery-box">
-      <summary class="recovery-summary">查看每周科学排班与各部位恢复间隔（全肌群 ≥48 小时，周一/周二零重叠）</summary>
+      <summary class="recovery-summary">查看每周科学排班与各部位恢复间隔（表列肌群间隔 ≥48 小时）</summary>
       <div class="recovery-body">
         <div>
-          <p class="recovery-subhead">每周 4 练节奏（推 → 腿核 → 休 → 拉 → 休 → 全身）</p>
+          <p class="recovery-subhead">每周 4 练节奏（腿核 → 休 → 拉 → 休 → 全身 → 休 → 推）</p>
           <ul class="recovery-list">
-            <li><strong>周一 · 5 动作</strong><span>推类上肢（胸、肩前/中束、三头）</span></li>
-            <li><strong>周二 · 7 动作</strong><span>臀腿 + 防塌腰核心（与周一 0 重叠）</span></li>
-            <li><strong>周四 · 6 动作</strong><span>拉类背臂（距周一肩部 72h，距周二下背 48h）</span></li>
-            <li><strong>周六 · 6 动作</strong><span>全身线条补强 + 抱重专项（距周四背臂 48h）</span></li>
+            <li><strong>周一 · 7 动作</strong><span>臀腿 + 防塌腰核心</span></li>
+            <li><strong>周三 · 6 动作</strong><span>拉类背臂（距上周日肩部 72h，距周一下背 48h）</span></li>
+            <li><strong>周五 · 6 动作</strong><span>全身线条补强 + 抱重专项（距周三背臂 48h）</span></li>
+            <li><strong>周日 · 5 动作</strong><span>推类上肢（胸、肩前/中束、三头）</span></li>
           </ul>
         </div>
         <div>
           <p class="recovery-subhead">按肌群核对恢复间隔（ACSM / NSCA ≥48h 标准）</p>
           <ul class="recovery-list">
-            <li><strong>胸 / 三头</strong><span>周一、周六 · 间隔 120h / 48h</span></li>
-            <li><strong>肩前 / 中束</strong><span>周一、周六 · 间隔 120h / 48h</span></li>
-            <li><strong>肩后束 / 肩袖</strong><span>周四单练 · 间隔 168h</span></li>
-            <li><strong>背 / 二头 / 握力</strong><span>周四、周六 · 间隔 48h / 120h</span></li>
-            <li><strong>臀腿 / 下背 / 腹</strong><span>周二、周六 · 间隔 96h / 72h</span></li>
+            <li><strong>胸 / 三头</strong><span>周五、周日 · 间隔 48h / 120h</span></li>
+            <li><strong>肩前 / 中束</strong><span>周五、周日 · 间隔 48h / 120h</span></li>
+            <li><strong>肩后束 / 肩袖</strong><span>周三单练 · 间隔 168h</span></li>
+            <li><strong>背 / 二头 / 握力</strong><span>周三、周五 · 间隔 48h / 120h</span></li>
+            <li><strong>臀腿 / 下背 / 腹</strong><span>周一、周五 · 间隔 96h / 72h</span></li>
           </ul>
         </div>
       </div>
@@ -1241,7 +1241,7 @@ return {key,changed}
   <script>
     const PLAN_META = [
       { label: "对象", text: "体重约 60kg 的健身新手" },
-      { label: "周期", text: "3 个月（12 周），每周 4 练（周一 / 周二 / 周四 / 周六），每次 50–60 分钟" },
+      { label: "周期", text: "3 个月（12 周），每周 4 练（周一 / 周三 / 周五 / 周日），每次 50–60 分钟" },
       { label: "目标", text: "练出“薄肌”线条（肩宽腰细、胸背挺拔、体态端正），同时覆盖胸、背、腹、大腿（含臀）、肩、臂全部 6 个部位，为未来安全稳定抱起约 55kg 的人打好底盘。" }
     ];
 
@@ -1271,170 +1271,9 @@ return {key,changed}
 
     const DAYS = [
       {
-        id: "mon",
-        tabLabel: "周一 · 推类上肢",
-        title: "周一（推类上肢）：推类薄肌塑造（胸、肩前/中束、手臂）",
-        tips: "上斜凳调到约 30 度最容易练出平整好看的上胸；侧平举不要耸肩甩手，控制重量慢慢落回。",
-        exercises: [
-          {
-            id: "a1",
-            num: 1,
-            name: "上斜哑铃卧推",
-            en: "Incline Dumbbell Press",
-            muscles: "胸部：胸大肌上束（辅：三角肌前束、肱三头肌）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
-              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
-              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "machine",
-                label: "固定器械 · 上斜推胸机",
-                isMachine: true,
-                displayName: "固定器械上斜推胸",
-                displayEn: "Leverage Incline Chest Press",
-                note: "新手优先选固定器械：靠背与轨道固定，沉肩贴紧靠垫即可专注找到上胸发力感；熟练后点击右侧切回自由器械。",
-                images: [
-                  { src: "images/machines/m-a1-incline-press-0.jpg", caption: "① 起始姿势（调好座椅使把手平齐上胸）" },
-                  { src: "images/machines/m-a1-incline-press-1.jpg", caption: "② 发力顶峰（沿固定轨道推至上胸收紧）" }
-                ]
-              },
-              {
-                key: "free",
-                label: "自由器械 · 上斜哑铃卧推",
-                isMachine: false,
-                displayName: "上斜哑铃卧推",
-                displayEn: "Incline Dumbbell Press",
-                images: [
-                  { src: "images/day-a/a1-incline-db-press-0.jpg", caption: "① 起始姿势（约 30° 上斜凳下放位）" },
-                  { src: "images/day-a/a1-incline-db-press-1.jpg", caption: "② 发力顶峰（垂直推起至上胸收紧）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "a2",
-            num: 2,
-            name: "绳索或器械夹胸",
-            en: "Cable / Machine Chest Fly",
-            muscles: "胸部：胸大肌中缝与整体轮廓",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
-              { month: 2, label: "第 2 月", text: "3×15", sets: 3 },
-              { month: 3, label: "第 3 月", text: "4×12–15", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "machine",
-                label: "固定器械 · 蝴蝶机夹胸",
-                isMachine: true,
-                displayName: "蝴蝶机固定器械夹胸",
-                displayEn: "Machine Chest Fly / Butterfly",
-                note: "新手优先选蝴蝶机：背部贴紧靠垫、沿固定弧线向内夹紧，最容易稳定找到胸肌中缝挤压感。",
-                images: [
-                  { src: "images/day-a/a2-butterfly-0.jpg", caption: "① 起始展开（背部贴紧靠垫、手肘微屈）" },
-                  { src: "images/day-a/a2-butterfly-1.jpg", caption: "② 夹紧顶峰（大臂带动向内夹胸）" }
-                ]
-              },
-              {
-                key: "free",
-                label: "自由器械 · 绳索夹胸",
-                isMachine: false,
-                displayName: "绳索夹胸",
-                displayEn: "Cable Crossover",
-                images: [
-                  { src: "images/day-a/a2-cable-crossover-0.jpg", caption: "① 起始展开（微屈肘打开胸腔）" },
-                  { src: "images/day-a/a2-cable-crossover-1.jpg", caption: "② 夹紧顶峰（双手向胸前合拢）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "a3",
-            num: 3,
-            name: "坐姿哑铃推举",
-            en: "Seated Dumbbell Shoulder Press",
-            muscles: "肩部：三角肌前束、中束（辅：斜方肌上束）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
-              { month: 2, label: "第 2 月", text: "3×10", sets: 3 },
-              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "machine",
-                label: "固定器械 · 坐姿推肩机",
-                isMachine: true,
-                displayName: "固定器械坐姿推肩",
-                displayEn: "Machine Shoulder (Military) Press",
-                note: "免去哑铃翻举与左右摇晃，靠背稳定躯干，沿轨道垂直向上推起安全发力。",
-                images: [
-                  { src: "images/machines/m-a3-shoulder-press-0.jpg", caption: "① 起始姿势（腰背贴稳靠垫、手握两侧把手）" },
-                  { src: "images/machines/m-a3-shoulder-press-1.jpg", caption: "② 推起顶峰（向上推起但肘关节不锁死）" }
-                ]
-              },
-              {
-                key: "free",
-                label: "自由器械 · 坐姿哑铃推举",
-                isMachine: false,
-                displayName: "坐姿哑铃推举",
-                displayEn: "Seated Dumbbell Shoulder Press",
-                images: [
-                  { src: "images/day-a/a3-seated-db-press-0.jpg", caption: "① 起始姿势（坐姿靠背、哑铃与耳齐平）" },
-                  { src: "images/day-a/a3-seated-db-press-1.jpg", caption: "② 推起顶峰（头顶上方伸直但不锁死）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "a4",
-            num: 4,
-            name: "哑铃侧平举",
-            en: "Dumbbell Lateral Raise",
-            muscles: "肩部：三角肌中束（视觉拉宽肩膀核心）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×15", sets: 3 },
-              { month: 2, label: "第 2 月", text: "4×15", sets: 4 },
-              { month: 3, label: "第 3 月", text: "4×15–20", sets: 4 }
-            ],
-            variants: [
-              {
-                key: "main",
-                images: [
-                  { src: "images/day-a/a4-side-lateral-raise-0.jpg", caption: "① 起始姿势（沉肩挺胸、手肘微屈）" },
-                  { src: "images/day-a/a4-side-lateral-raise-1.jpg", caption: "② 平举顶峰（抬至大臂与地面平行）" }
-                ]
-              }
-            ]
-          },
-          {
-            id: "a5",
-            num: 5,
-            name: "绳索三头肌下压",
-            en: "Cable Triceps Pushdown",
-            muscles: "手臂：肱三头肌（收紧大臂后侧线条）",
-            rx: [
-              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
-              { month: 2, label: "第 2 月", text: "3×12", sets: 3 },
-              { month: 3, label: "第 3 月", text: "3×10–12", sets: 3 }
-            ],
-            variants: [
-              {
-                key: "main",
-                images: [
-                  { src: "images/day-a/a5-triceps-pushdown-0.jpg", caption: "① 起始姿势（大臂夹紧体侧、屈肘约 90°）" },
-                  { src: "images/day-a/a5-triceps-pushdown-1.jpg", caption: "② 下压顶峰（小臂伸直下压至三头收紧）" }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
         id: "tue",
-        tabLabel: "周二 · 臀腿核心",
-        title: "周二（臀腿与核心）：臀腿底盘 + 防塌腰核心（大腿、臀部、下背、腹）",
+        tabLabel: "周一 · 臀腿核心",
+        title: "周一（臀腿与核心）：臀腿底盘 + 防塌腰核心（大腿、臀部、下背、腹）",
         tips: "罗马尼亚硬拉全程锁直腰背、屁股往后推，腰部拱起就立刻停；死虫式后腰死死贴住地面不留缝隙。",
         exercises: [
           {
@@ -1660,8 +1499,8 @@ return {key,changed}
       },
       {
         id: "thu",
-        tabLabel: "周四 · 拉类背臂",
-        title: "周四（拉类上肢）：倒三角背部 + 静态臂力与握力（背、肩后束、手臂）",
+        tabLabel: "周三 · 拉类背臂",
+        title: "周三（拉类上肢）：倒三角背部 + 静态臂力与握力（背、肩后束、手臂）",
         tips: "练背时想象用手肘往裤兜方向拉，而非靠手臂硬拽；半程停顿弯举在手肘弯曲 90 度时刻意停住 2 秒再放下。",
         exercises: [
           {
@@ -1812,8 +1651,8 @@ return {key,changed}
       },
       {
         id: "sat",
-        tabLabel: "周六 · 全身抱重",
-        title: "周六（全身抱重专项）：全身线条补强 + 抱重专项（全 6 部位串联）",
+        tabLabel: "周五 · 全身抱重",
+        title: "周五（全身抱重专项）：全身线条补强 + 抱重专项（全 6 部位串联）",
         tips: "泽奇抱重静站先拿最轻的空杠（或 15–20kg 沙袋/哑铃横抱）卡在肘窝里，站稳、收腹、均匀呼吸，切忌憋气顶腰。",
         exercises: [
           {
@@ -1910,7 +1749,7 @@ return {key,changed}
             variants: [
               {
                 key: "main",
-                note: "与周一「哑铃侧平举」同动作复用配图，周六采用轻重量、高次数、严格控制节奏不耸肩。",
+                note: "与周日「哑铃侧平举」同动作复用配图，周五采用轻重量、高次数、严格控制节奏不耸肩。",
                 images: [
                   { src: "images/day-a/a4-side-lateral-raise-0.jpg", caption: "① 起始姿势（沉肩挺胸、手肘微屈）" },
                   { src: "images/day-a/a4-side-lateral-raise-1.jpg", caption: "② 平举顶峰（抬至大臂与地面平行）" }
@@ -1963,6 +1802,167 @@ return {key,changed}
             ]
           }
         ]
+      },
+      {
+        id: "mon",
+        tabLabel: "周日 · 推类上肢",
+        title: "周日（推类上肢）：推类薄肌塑造（胸、肩前/中束、手臂）",
+        tips: "上斜凳调到约 30 度最容易练出平整好看的上胸；侧平举不要耸肩甩手，控制重量慢慢落回。",
+        exercises: [
+          {
+            id: "a1",
+            num: 1,
+            name: "上斜哑铃卧推",
+            en: "Incline Dumbbell Press",
+            muscles: "胸部：胸大肌上束（辅：三角肌前束、肱三头肌）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×10", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "machine",
+                label: "固定器械 · 上斜推胸机",
+                isMachine: true,
+                displayName: "固定器械上斜推胸",
+                displayEn: "Leverage Incline Chest Press",
+                note: "新手优先选固定器械：靠背与轨道固定，沉肩贴紧靠垫即可专注找到上胸发力感；熟练后点击右侧切回自由器械。",
+                images: [
+                  { src: "images/machines/m-a1-incline-press-0.jpg", caption: "① 起始姿势（调好座椅使把手平齐上胸）" },
+                  { src: "images/machines/m-a1-incline-press-1.jpg", caption: "② 发力顶峰（沿固定轨道推至上胸收紧）" }
+                ]
+              },
+              {
+                key: "free",
+                label: "自由器械 · 上斜哑铃卧推",
+                isMachine: false,
+                displayName: "上斜哑铃卧推",
+                displayEn: "Incline Dumbbell Press",
+                images: [
+                  { src: "images/day-a/a1-incline-db-press-0.jpg", caption: "① 起始姿势（约 30° 上斜凳下放位）" },
+                  { src: "images/day-a/a1-incline-db-press-1.jpg", caption: "② 发力顶峰（垂直推起至上胸收紧）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a2",
+            num: 2,
+            name: "绳索或器械夹胸",
+            en: "Cable / Machine Chest Fly",
+            muscles: "胸部：胸大肌中缝与整体轮廓",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×15", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×12–15", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "machine",
+                label: "固定器械 · 蝴蝶机夹胸",
+                isMachine: true,
+                displayName: "蝴蝶机固定器械夹胸",
+                displayEn: "Machine Chest Fly / Butterfly",
+                note: "新手优先选蝴蝶机：背部贴紧靠垫、沿固定弧线向内夹紧，最容易稳定找到胸肌中缝挤压感。",
+                images: [
+                  { src: "images/day-a/a2-butterfly-0.jpg", caption: "① 起始展开（背部贴紧靠垫、手肘微屈）" },
+                  { src: "images/day-a/a2-butterfly-1.jpg", caption: "② 夹紧顶峰（大臂带动向内夹胸）" }
+                ]
+              },
+              {
+                key: "free",
+                label: "自由器械 · 绳索夹胸",
+                isMachine: false,
+                displayName: "绳索夹胸",
+                displayEn: "Cable Crossover",
+                images: [
+                  { src: "images/day-a/a2-cable-crossover-0.jpg", caption: "① 起始展开（微屈肘打开胸腔）" },
+                  { src: "images/day-a/a2-cable-crossover-1.jpg", caption: "② 夹紧顶峰（双手向胸前合拢）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a3",
+            num: 3,
+            name: "坐姿哑铃推举",
+            en: "Seated Dumbbell Shoulder Press",
+            muscles: "肩部：三角肌前束、中束（辅：斜方肌上束）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×10–12", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×10", sets: 3 },
+              { month: 3, label: "第 3 月", text: "4×8–10", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "machine",
+                label: "固定器械 · 坐姿推肩机",
+                isMachine: true,
+                displayName: "固定器械坐姿推肩",
+                displayEn: "Machine Shoulder (Military) Press",
+                note: "免去哑铃翻举与左右摇晃，靠背稳定躯干，沿轨道垂直向上推起安全发力。",
+                images: [
+                  { src: "images/machines/m-a3-shoulder-press-0.jpg", caption: "① 起始姿势（腰背贴稳靠垫、手握两侧把手）" },
+                  { src: "images/machines/m-a3-shoulder-press-1.jpg", caption: "② 推起顶峰（向上推起但肘关节不锁死）" }
+                ]
+              },
+              {
+                key: "free",
+                label: "自由器械 · 坐姿哑铃推举",
+                isMachine: false,
+                displayName: "坐姿哑铃推举",
+                displayEn: "Seated Dumbbell Shoulder Press",
+                images: [
+                  { src: "images/day-a/a3-seated-db-press-0.jpg", caption: "① 起始姿势（坐姿靠背、哑铃与耳齐平）" },
+                  { src: "images/day-a/a3-seated-db-press-1.jpg", caption: "② 推起顶峰（头顶上方伸直但不锁死）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a4",
+            num: 4,
+            name: "哑铃侧平举",
+            en: "Dumbbell Lateral Raise",
+            muscles: "肩部：三角肌中束（视觉拉宽肩膀核心）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "4×15", sets: 4 },
+              { month: 3, label: "第 3 月", text: "4×15–20", sets: 4 }
+            ],
+            variants: [
+              {
+                key: "main",
+                images: [
+                  { src: "images/day-a/a4-side-lateral-raise-0.jpg", caption: "① 起始姿势（沉肩挺胸、手肘微屈）" },
+                  { src: "images/day-a/a4-side-lateral-raise-1.jpg", caption: "② 平举顶峰（抬至大臂与地面平行）" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "a5",
+            num: 5,
+            name: "绳索三头肌下压",
+            en: "Cable Triceps Pushdown",
+            muscles: "手臂：肱三头肌（收紧大臂后侧线条）",
+            rx: [
+              { month: 1, label: "第 1 月", text: "3×12–15", sets: 3 },
+              { month: 2, label: "第 2 月", text: "3×12", sets: 3 },
+              { month: 3, label: "第 3 月", text: "3×10–12", sets: 3 }
+            ],
+            variants: [
+              {
+                key: "main",
+                images: [
+                  { src: "images/day-a/a5-triceps-pushdown-0.jpg", caption: "① 起始姿势（大臂夹紧体侧、屈肘约 90°）" },
+                  { src: "images/day-a/a5-triceps-pushdown-1.jpg", caption: "② 下压顶峰（小臂伸直下压至三头收紧）" }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ];
 
@@ -1983,14 +1983,14 @@ return {key,changed}
           const parsed = JSON.parse(raw);
           return {
             month: [1, 2, 3].includes(parsed.month) ? parsed.month : 1,
-            activeDay: VALID_DAYS.includes(parsed.activeDay) ? parsed.activeDay : "mon",
+            activeDay: VALID_DAYS.includes(parsed.activeDay) ? parsed.activeDay : DAYS[0].id,
             variants: parsed.variants || {},
             sets: parsed.sets || {},
             done: parsed.done || {}
           };
         }
       } catch (e) {}
-      return { month: 1, activeDay: "mon", variants: {}, sets: {}, done: {} };
+      return { month: 1, activeDay: DAYS[0].id, variants: {}, sets: {}, done: {} };
     }
 
     function saveState() {
